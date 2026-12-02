@@ -1,10 +1,11 @@
 /* ProudAI runtime: proudApi for this website. Generated at deploy; do not edit. */
 (function () {
-  var BASE = "http://localhost:8000/public/v1", KEY = "proud_live_79f1a55686_XJWlziwJlGMPwP0MJTuOMfpmdiUWc_QEGFCJGmWJ07Q", EP = {};
+  var BASE = "https://marbling-earache-cinch.ngrok-free.dev/public/v1", KEY = "proud_live_79f1a55686_XJWlziwJlGMPwP0MJTuOMfpmdiUWc_QEGFCJGmWJ07Q", EP = {};
   function request(method, path, query, body) {
     var qs = Object.keys(query || {}).filter(function (k) { return query[k] !== undefined && query[k] !== null; })
       .map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(String(query[k])); }).join("&");
     var init = { method: method, headers: { "Authorization": "Bearer " + KEY } };
+    if (BASE.indexOf("ngrok") !== -1) init.headers["ngrok-skip-browser-warning"] = "1";   // a local test tunnel: skip ngrok's warning page
     if (body !== undefined) { init.headers["Content-Type"] = "application/json"; init.body = JSON.stringify(body); }
     return fetch(BASE + path + (qs ? "?" + qs : ""), init).then(function (r) {
       return r.text().then(function (t) {
